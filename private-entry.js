@@ -1,7 +1,7 @@
 (()=>{
 "use strict";
 // Configure only the verified public URL of the protected server function. Never store a password here.
-const PRIVATE_ENTRY="";
+const PRIVATE_ENTRY="https://ctftvhlqeqipyauduwxi.supabase.co/functions/v1/playbox-private";
 let taps=0,last=0;
 const logo=document.getElementById("playboxLogo");
 if(!logo)return;
