@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="playbox-public-v1.0.7",PREFIX="playbox-public-";
+const CACHE="playbox-public-v1.0.8",PREFIX="playbox-public-";
 const base=new URL("./",self.location.href);
-const files=["index.html","catalog.js?v=1.0.7","app.js?v=1.0.7","wake.js?v=1.0.7","private-entry.js?v=1.0.7","pwa.js?v=1.0.7","manifest.webmanifest?v=1.0.7","favicon.svg?v=1.0.7","icon-180.png?v=1.0.7","icon-192.png?v=1.0.7","icon-512.png?v=1.0.7","privacy.html","desafio-criativo-hq.webp","quem-sou-eu.webp","desenhe-o-logo.webp"];
+const files=["index.html","catalog.js?v=1.0.8","app.js?v=1.0.8","wake.js?v=1.0.8","private-entry.js?v=1.0.8","pwa.js?v=1.0.8","manifest.webmanifest?v=1.0.8","favicon.svg?v=1.0.8","icon-180.png?v=1.0.8","icon-192.png?v=1.0.8","icon-512.png?v=1.0.8","privacy.html","desafio-criativo-hq.webp","quem-sou-eu.webp","desenhe-o-logo.webp"];
 const allowed=new Set(files.map(p=>new URL(p,base).href));
 const index=new URL("index.html",base).href;
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([...allowed].map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting();})());});
