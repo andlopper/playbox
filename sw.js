@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="playbox-public-v1.0.4",PREFIX="playbox-public-";
+const CACHE="playbox-public-v1.0.5",PREFIX="playbox-public-";
 const base=new URL("./",self.location.href);
-const files=["index.html","catalog.js?v=1.0.4","app.js?v=1.0.4","wake.js?v=1.0.4","private-entry.js?v=1.0.4","pwa.js?v=1.0.4","manifest.webmanifest?v=1.0.4","favicon.svg?v=1.0.4","icon-180.png?v=1.0.4","icon-192.png?v=1.0.4","icon-512.png?v=1.0.4","privacy.html"];
+const files=["index.html","catalog.js?v=1.0.5","app.js?v=1.0.5","wake.js?v=1.0.5","private-entry.js?v=1.0.5","pwa.js?v=1.0.5","manifest.webmanifest?v=1.0.5","favicon.svg?v=1.0.5","icon-180.png?v=1.0.5","icon-192.png?v=1.0.5","icon-512.png?v=1.0.5","privacy.html"];
 const allowed=new Set(files.map(p=>new URL(p,base).href));
 const index=new URL("index.html",base).href;
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([...allowed].map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting();})());});
