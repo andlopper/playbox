@@ -1,0 +1,38 @@
+name: PlayBox - Supabase healthcheck
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/supabase-healthcheck.yml'
+permissions: {}
+concurrency:
+  group: playbox-supabase-healthcheck
+  cancel-in-progress: false
+jobs:
+  healthcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: https://ctftvhlqeqipyauduwxi.supabase.co
+      # Public, low-privilege publishable key (not a service-role key).
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_MMlc0Xh7PGHTtARahj9X-Q_iniqd0kj
+    steps:
+      - name: Verify database availability (three read-only requests)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in 1 2 3; do
+            result=$(curl --silent --show-error --fail --retry 2 --retry-delay 2 --retry-max-time 20 --connect-timeout 5 --max-time 10 \
+              --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+              --header "Content-Type: application/json" \
+              --data '{}' "$SUPABASE_URL/rest/v1/rpc/playbox_healthcheck")
+            if [[ "$result" != "true" ]]; then
+              echo "::error::Unexpected healthcheck response"
+              exit 1
+            fi
+            echo "Database request $n/3 OK"
+          done
+          echo "### PlayBox database: healthy (3/3)" >> "$GITHUB_STEP_SUMMARY"
