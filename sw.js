@@ -1,7 +1,7 @@
 "use strict";
-const CACHE="playbox-public-v1.1.4",PREFIX="playbox-public-";
+const CACHE="playbox-public-v1.1.5",PREFIX="playbox-public-";
 const base=new URL("./",self.location.href);
-const files=["index.html","catalog.js?v=1.1.4","history-catalog.js?v=1.1.4","app.js?v=1.1.4","wake.js?v=1.1.4","private-entry.js?v=1.1.4","pwa.js?v=1.1.4","manifest.webmanifest?v=1.1.4","favicon.svg?v=1.1.4","icon-180.png?v=1.1.4","icon-192.png?v=1.1.4","icon-512.png?v=1.1.4","privacy.html","desafio-criativo-hq.webp","quem-sou-eu.webp","desenhe-o-logo.webp","onde-estou.png","mimica.png"];
+const files=["index.html","catalog.js?v=1.1.5","history-catalog.js?v=1.1.5","app.js?v=1.1.5","wake.js?v=1.1.5","private-entry.js?v=1.1.5","pwa.js?v=1.1.5","manifest.webmanifest?v=1.1.5","favicon.svg?v=1.1.5","icon-180.png?v=1.1.5","icon-192.png?v=1.1.5","icon-512.png?v=1.1.5","privacy.html","desafio-criativo-hq.webp","quem-sou-eu.webp","que-numero-eu-sou.png","desenhe-o-logo.webp","onde-estou.png","mimica.png"];
 const allowed=new Set(files.map(p=>new URL(p,base).href));
 const index=new URL("index.html",base).href;
 self.addEventListener("install",event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([...allowed].map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting();})());});
