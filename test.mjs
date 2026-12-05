@@ -24,6 +24,7 @@ assert(H.length===150&&new Set(H.map(i=>i.id)).size===150&&new Set(H.map(i=>i.na
 assert(new Set(H.map(i=>i.category)).size===5&&[1,2,3].every(l=>H.filter(i=>i.level===l).length===50),"historical difficulty balance");
 assert(H.every(i=>i.wikiPt&&i.period&&i.place)&&H.some(i=>i.name.includes("Lua"))&&H.some(i=>i.name.includes("Segunda Guerra"))&&H.some(i=>i.name.includes("Jesus"))&&H.some(i=>i.name.includes("Copa do Mundo")),"historical references and requested topics");
 click("home");assert(elements["g-number"]?.onclick&&elements["g-history"]?.onclick,"both guessing games on home");
+assert([...html.matchAll(/id="g-([a-z]+)"/g)].map(x=>x[1]).join(",")==="clay,who,number,history,logo,mime","related guessing games adjacent in home order");
 click("g-number");assert(elements.name0&&!elements.name1&&!elements.level&&!elements.category&&elements.rangeMin.value==="1"&&elements.rangeMax.value==="100","number setup range replaces difficulty and category");
 click("range10");assert(elements.rangeMin.value==="1"&&elements.rangeMax.value==="10","range preset");
 click("range1000");assert(elements.rangeMax.value==="1000","large preset");
