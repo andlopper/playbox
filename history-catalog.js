@@ -921,7 +921,7 @@ window.PLAYBOX_HISTORY = [
   },
   {
     "id": "history-103",
-    "name": "Primeira fotografia da Terra vista da Lua por tripulação",
+    "name": "Fotografia Earthrise da Apollo 8",
     "category": "Ciência e tecnologia",
     "level": 2,
     "period": "1968",
@@ -1110,7 +1110,7 @@ window.PLAYBOX_HISTORY = [
   },
   {
     "id": "history-124",
-    "name": "Maracanazo",
+    "name": "Maracanaço",
     "category": "Esportes e cultura",
     "level": 1,
     "period": "1950",
@@ -1281,7 +1281,7 @@ window.PLAYBOX_HISTORY = [
   },
   {
     "id": "history-143",
-    "name": "Primeira Copa do Mundo feminina vencida pelo Japão",
+    "name": "Japão conquista a Copa do Mundo feminina",
     "category": "Esportes e cultura",
     "level": 3,
     "period": "2011",
@@ -1308,7 +1308,7 @@ window.PLAYBOX_HISTORY = [
   },
   {
     "id": "history-146",
-    "name": "Primeira transmissão televisiva comercial no Brasil",
+    "name": "Inauguração da televisão no Brasil",
     "category": "Esportes e cultura",
     "level": 3,
     "period": "1950",
