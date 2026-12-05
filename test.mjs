@@ -18,7 +18,42 @@ click("home");click("g-mime");set("name0","Ana");set("name1","Bia");set("categor
 click("home");click("g-mime");set("name0","Ana");set("name1","Bia");set("level",1);set("category","all");click("add");set("name2","Caio");for(let i=0;i<4;i++)click("roundMinus");submit();assert(read().players.length===3&&read().total===1,"three player configuration");click("mimeStart");click("mimeWrong");click("mimeNext");click("mimeStart");click("mimeCorrect");click("mimeNext");click("mimeStart");assert(html.includes("Só Ana pode olhar!"),"actor rotates circularly");click("mimeWrong");click("mimeNext");assert(read().phase==="finished"&&html.includes("Bia venceu!"),"highest score wins");
 click("home");click("g-mime");set("name0","Ana");set("name1","Bia");set("level",1);set("category","Esportes");for(let i=0;i<2;i++)click("roundPlus");submit();assert(read().total===7,"exact pool quota configuration");click("mimeStart");assert(/id="mimeSkip" disabled/.test(html),"skip disabled when remaining words reserved for equal turns");click("mimeSkip");assert(read().used.length===1&&read().completed===0,"disabled skip cannot exhaust pool");for(let i=0;i<7;i++)click("mimeCorrect");click("mimeNext");click("mimeStart");for(let i=0;i<7;i++)click("mimeCorrect");click("mimeNext");assert(read().phase==="finished"&&read().used.length===14&&read().players.every(p=>p.score===7),"exact pool gives each player full quota");
 click("home");click("g-mime");set("name0","Ana");set("name1","Bia");submit();click("mimeStart");const beforeLeave=read().deadline;click("home");advanceTime(200000);assert(read().deadline===beforeLeave&&elements["g-mime"],"leaving match stops timer callbacks"); 
+
+const H=window.PLAYBOX_HISTORY;
+assert(H.length===150&&new Set(H.map(i=>i.id)).size===150&&new Set(H.map(i=>i.name)).size===150,"historical catalog: 150 unique events");
+assert(new Set(H.map(i=>i.category)).size===5&&[1,2,3].every(l=>H.filter(i=>i.level===l).length===50),"historical difficulty balance");
+assert(H.every(i=>i.wikiPt&&i.period&&i.place)&&H.some(i=>i.name.includes("Lua"))&&H.some(i=>i.name.includes("Segunda Guerra"))&&H.some(i=>i.name.includes("Jesus"))&&H.some(i=>i.name.includes("Copa do Mundo")),"historical references and requested topics");
+click("home");assert(elements["g-number"]?.onclick&&elements["g-history"]?.onclick,"both guessing games on home");
+click("g-number");assert(elements.name0&&!elements.name1&&!elements.level&&!elements.category&&elements.rangeMin.value==="1"&&elements.rangeMax.value==="100","number setup range replaces difficulty and category");
+click("range10");assert(elements.rangeMin.value==="1"&&elements.rangeMax.value==="10","range preset");
+click("range1000");assert(elements.rangeMax.value==="1000","large preset");
+set("rangeMin","1.5");submit();assert(elements.error.textContent.includes("inteiros"),"decimal rejected");
+set("rangeMin","");submit();assert(elements.error.textContent.includes("inteiros"),"empty endpoint rejected");
+set("rangeMin","10");set("rangeMax","-10");submit();assert(elements.error.textContent.includes("mínimo"),"reversed range rejected");
+set("rangeMin","1000000");set("rangeMax","1000001");submit();assert(elements.error.textContent.includes("inteiros"),"out of bounds rejected");
+set("rangeMin","0");set("rangeMax","1");submit();assert(elements.error.textContent.includes("5 números"),"range too small for configured rounds");
+set("rangeMin","-5");set("rangeMax","5");set("name0","Ana");for(let i=0;i<3;i++)click("roundMinus");assert(elements.rangeMin.value==="-5"&&elements.rangeMax.value==="5","round changes preserve custom interval");elements.timed.checked=false;elements.timed.onchange();submit();const n1=read().itemId;
+assert(Number.isInteger(n1)&&n1>=-5&&n1<=5&&read().players.length===1&&read().phase==="ready"&&!html.includes('class="secret number-secret"'),"integer answer hidden until countdown");
+click("start");advanceTime(4000);assert(elements.timer.textContent==="1"&&!elements.correct&&!html.includes('class="secret number-secret"'),"number stays hidden during countdown");
+click("cancel");assert(read().phase==="ready"&&!elements.correct,"cancel returns to ready");click("start");advanceTime(5000);
+assert(html.includes('class="secret number-secret">'+n1+'</h2>')&&!elements.refimg&&html.includes('number-answer')&&read().deadline===null,"number revealed large and no image or timer");
+click("skip");assert(read().round===1&&read().itemId!==n1&&read().phase==="countdown","number skip preserves round and starts hidden countdown");
+advanceTime(5000);click("correct");assert(read().players[0].score===1&&read().round===2&&read().phase==="countdown","number correct score");
+advanceTime(5000);click("wrong");assert(read().phase==="finished"&&html.includes("1 acertos")&&new Set(read().used).size===read().used.length,"number finish without repeats");
+click("home");click("g-number");set("rangeMin","-1");set("rangeMax","0");for(let i=0;i<3;i++)click("roundMinus");submit();click("start");advanceTime(5000);assert(/id="skip"[^>]*disabled/.test(html),"exact quota disables number skip");const firstNumber=read().itemId;click("skip");assert(read().itemId===firstNumber&&read().round===1,"disabled skip cannot consume last reserved number");click("correct");advanceTime(5000);assert(read().itemId!==firstNumber&&read().used.includes(-1)&&read().used.includes(0),"both inclusive negative and zero endpoints drawn");advanceTime(120000);assert(read().phase==="ended","number timer expires");click("wrong");assert(read().phase==="finished","number exact quota finishes");
+for(let run=0;run<20;run++){click("home");click("g-number");set("rangeMin","-999999");set("rangeMax","999999");for(let i=0;i<4;i++)click("roundMinus");submit();const v=read().itemId;if(!Number.isSafeInteger(v)||v< -999999||v>999999)throw Error("wide range sample");}
+assert(true,"20 wide range samples without materializing pool");
+click("home");click("g-history");assert(elements.name0&&!elements.name1&&elements.category&&elements.level&&html.includes("Ciência e tecnologia"),"history setup supports difficulty and category");click("rulesOpen");assert(elements.rulesDialog.open&&html.includes("não é necessário dizer a data exata"),"history rules explain event guessing");click("rulesOk");set("category","Ciência e tecnologia");set("level",1);for(let i=0;i<3;i++)click("roundMinus");elements.timed.checked=false;elements.timed.onchange();submit();let event=H.find(x=>x.id===read().itemId);
+assert(event.category==="Ciência e tecnologia"&&event.level===1&&!html.includes(event.name)&&!elements.refimg,"history filter and secret hidden");
+click("start");advanceTime(4999);assert(!html.includes(event.name)&&!elements.correct,"history secret hidden during countdown");advanceTime(1);assert(html.includes(event.name)&&html.includes(event.period)&&html.includes(event.place)&&elements.refimg&&html.includes("who-picture")&&html.includes("who-name"),"history reveals event with place, period and visual reference");
+click("skip");assert(read().round===1&&read().itemId!==event.id&&read().phase==="countdown","history skip no repeat and no round consumed");advanceTime(5000);click("correct");advanceTime(5000);click("wrong");assert(read().phase==="finished"&&read().players[0].score===1,"history scoring and finish");
+click("home");click("g-history");set("category","Antiguidade");set("level",3);for(let i=0;i<6;i++)click("roundPlus");submit();assert(elements.error.textContent.includes("10 desafios"),"history insufficient filtered pool rejected");
+click("home");click("g-history");set("category","Antiguidade");set("level",3);for(let i=0;i<5;i++)click("roundPlus");submit();click("start");advanceTime(5000);assert(/id="skip"[^>]*disabled/.test(html),"history exact quota reserves remaining rounds");
+for(let i=0;i<10;i++){click("correct");if(i<9)advanceTime(5000);}
+assert(read().phase==="finished"&&read().players[0].score===10&&new Set(read().used).size===10,"all filtered historical events unique and complete");
+click("home");click("g-history");for(let i=0;i<4;i++)click("roundMinus");submit();click("start");advanceTime(5000);advanceTime(120000);assert(read().phase==="ended"&&elements.wrong,"history timer expires consistently");click("wrong");assert(read().phase==="finished","history timed game ends");
+
 return passed;
 }
-const passed=verify(readFileSync(new URL("./app.js",import.meta.url),"utf8"),readFileSync(new URL("./catalog.js",import.meta.url),"utf8"));
+const passed=verify(readFileSync(new URL("./app.js",import.meta.url),"utf8"),readFileSync(new URL("./catalog.js",import.meta.url),"utf8")+"\n"+readFileSync(new URL("./history-catalog.js",import.meta.url),"utf8"));
 console.log(passed.map(x=>"PASS "+x).join("\n"));
