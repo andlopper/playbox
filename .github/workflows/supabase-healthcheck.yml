@@ -14,6 +14,8 @@ concurrency:
 jobs:
   healthcheck:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 2
     env:
       SUPABASE_URL: https://ctftvhlqeqipyauduwxi.supabase.co
@@ -36,3 +38,34 @@ jobs:
             echo "Database request $n/3 OK"
           done
           echo "### PlayBox database: healthy (3/3)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record successful monthly database check
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          month=$(date -u +%Y-%m)
+          endpoint="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/contents/.github/supabase-health-status.json"
+          tmp=$(mktemp)
+          trap 'rm -f "$tmp"' EXIT
+          headers=(-H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
+          status=$(curl -sS --connect-timeout 5 --max-time 15 "${headers[@]}" -o "$tmp" -w '%{http_code}' "$endpoint?ref=main")
+          sha=""
+          case "$status" in
+            200)
+              sha=$(jq -er '.sha' "$tmp")
+              previous=$(jq -er '.content' "$tmp" | base64 -d | jq -er '.month')
+              if [[ "$previous" == "$month" ]]; then
+                echo "Monthly status already recorded; no commit needed."
+                exit 0
+              fi
+              ;;
+            404) ;;
+            *) echo "::error::Unable to read monthly status (HTTP $status)"; exit 1 ;;
+          esac
+          report=$(jq -n --arg month "$month" --arg checked_at "$(date -u +%FT%TZ)" --arg run "$GITHUB_RUN_ID" '{month:$month,checked_at:$checked_at,database:"healthy",successful_requests:3,workflow_run:$run}')
+          encoded=$(printf '%s\n' "$report" | base64 -w0)
+          payload=$(jq -n --arg month "$month" --arg content "$encoded" --arg sha "$sha" '{message:("chore: record PlayBox database health "+$month),content:$content,branch:"main"} + (if $sha == "" then {} else {sha:$sha} end)')
+          curl -sS --fail --connect-timeout 5 --max-time 15 "${headers[@]}" -H 'Content-Type: application/json' -X PUT --data "$payload" "$endpoint" -o "$tmp"
+          echo "Monthly health report committed: $(jq -er '.commit.sha' "$tmp")"
