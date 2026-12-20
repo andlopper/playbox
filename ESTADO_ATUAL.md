@@ -4,13 +4,14 @@ Base main verificada: `a3e362bdcad4e7f81f560eb16c90ab4a0cf2fee6`. Originais arqu
 - Registro mensal de healthcheck existente: dezembro/2026, 05/12 02:39:26 UTC, 3/3 saudáveis (run 47468819293). Não comprova disponibilidade atual. Workflow não alterado.
 - Próxima ação funcional: verificar produção e cache, confirmar ?/modais e artes do número, Onde estou? e Mímica; se divergência, investigar antes de modificar. Stop e Cinco segundos ainda não implementados.
 - Snapshot de 06/12 preservado abaixo; não tratar datas históricas como inspeção nova. Confirmar HEAD/versão/estado real antes de trabalhar.
-- Migração de contexto: branch candidata; main permanece fonte oficial até aceite e reconciliação.
 
-## 7. Histórico recente e estado real em 06/12/2026
+## Tarefa em andamento / retomada
+- Tarefa documental: avaliação independente concluída em 20/12, aprovada com ressalvas. Correções documentais desta revisão; confirmar HEAD e condições de integração no PR antes de alterar a main. Não confundir aprovação documental com deploy.
+- Último passo confirmado: verificação dos originais, leitura por tema e testes locais simulados reportados pelo auditor independente no commit 75749f3f. Nenhuma verificação de produção, navegador ou saúde atual do Supabase foi executada nessa auditoria.
+- Próximo passo imediato: revisar as correções, confirmar impacto de Pages e orçamento para integração; nenhuma tarefa funcional deve ser inferida como iniciada. Retomar a checagem funcional acima quando solicitada.
+- Bloqueio: verificação de publicação/impacto e orçamento não confirmados. Sem alteração de infraestrutura.
+- Atualização futura: substituir este checkpoint com tarefa, responsável, referência de evidência, último passo confirmado, próximo passo e bloqueio; mover estado encerrado ao histórico quando relevante.
 
-- v1.1.1: introdução/integração de Que número eu sou? e Onde estou? segundo histórico das conversas; v1.1.2: reorganização de menu. Não confundir relatos históricos com validação atual.
-- v1.1.3: regras por analogias, tutorial do número e interrogações na home. v1.1.4: tutorial da Mímica. v1.1.5: restauração das alterações da v1.1.3 preservando os tutoriais posteriores, confirmada pelo commit 32ce6ec e pelo código da main.
-- Último problema relatado pelo usuário em 05/12: interrogações da home e imagem do número não tinham aparecido em produção. Na inspeção de 06/12, ambos existem no código da main (home(), helpButton(), rulesModal(), RULE_EXAMPLES.number, que-numero-eu-sou.png, CSS e cache). Também existem as artes Onde estou? e Mímica e referências no código.
-- A versão 1.1.5 está declarada no footer e no cache da main. **Não foi realizada nesta consolidação uma verificação direta da interface em produção nem uma nova execução dos testes**. Não declarar as pendências de produção encerradas com base somente no GitHub.
-- Próxima checagem funcional quando retomar: abrir produção, confirmar 1.1.5 ou superior, ícone ? de todos os jogos, modal e arte correta do número, artes Onde estou? e Mímica, ausência de regressão. Se a produção estiver diferente da main, investigar deploy/cache antes de editar novamente.
-- Stop / Adedonha e Cinco segundos permanecem como futuras funcionalidades, não implementadas. Não inventar roadmap, prazo ou monetização sem definição.
+
+## Referência histórica (06/12/2026)
+O snapshot integral anterior e a sequência de versões 1.1.1–1.1.5 estão no [original imutável, linhas 141–149](historico/2026-12-20/CONTEXTO-MESTRE-original.md#L141-L149). Não repetir esses registros como se fossem estado atual.

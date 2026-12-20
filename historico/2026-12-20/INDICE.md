@@ -1,5 +1,7 @@
 # Índice histórico — snapshot 20/12/2026
-Baseline main: a3e362bdcad4e7f81f560eb16c90ab4a0cf2fee6. [Contexto original integral](CONTEXTO-MESTRE-original.md) e [AGENTS original](AGENTS-original.md) preservados sem edição por SHA. Use links de linha para recuperação seletiva, não carregue tudo. Em conflito, decisão posterior verificada e código atual prevalecem; regras de segurança/custos continuam obrigatórias. As seções 2–3 e 4–6 têm extrações literais ativas em docs; seção 7 em ESTADO_ATUAL. O aviso antigo de leitura integral foi substituído pela leitura progressiva na candidata.
+Baseline main: a3e362bdcad4e7f81f560eb16c90ab4a0cf2fee6. [Contexto original integral](CONTEXTO-MESTRE-original.md) e [AGENTS original](AGENTS-original.md) preservados sem edição por SHA; são imutáveis. Não editar nem corrigir seus links relativos: interprete-os a partir da raiz original do repositório (ou consulte o commit baseline). Use links de linha para recuperação seletiva, não carregue tudo. Em conflito, decisão posterior verificada e código atual prevalecem; regras de segurança/custos continuam obrigatórias. As seções 2–3 e 4–6 têm extrações literais ativas em docs; seção 7 permanece integral no original e referenciada pelo estado atual. O aviso antigo de leitura integral é histórico; use a política vigente na branch autorizada.
+
+Registro datado fora do fluxo operacional: [validação inicial e revisão independente](VALIDACAO_CONTEXTO.md). Não carregar como N0/N1.
 
 - [1. Identidade e objetivo](CONTEXTO-MESTRE-original.md#L7-L16) — linhas 7–16
 - [2. Catálogo e ordem da home](CONTEXTO-MESTRE-original.md#L17-L31) — linhas 17–31
