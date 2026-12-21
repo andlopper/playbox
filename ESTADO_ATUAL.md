@@ -1,17 +1,13 @@
-# Estado atual — checkpoint documental 20/12/2026
-Base main verificada: `a3e362bdcad4e7f81f560eb16c90ab4a0cf2fee6`. Originais arquivados; reorganização documental isolada, sem alteração funcional.
-- Código atual: versão 1.1.5 observada no service worker, arquivos da home/ajuda e arte do número presentes; sem teste em navegador ou verificação de produção nesta migração.
-- Registro mensal de healthcheck existente: dezembro/2026, 05/12 02:39:26 UTC, 3/3 saudáveis (run 47468819293). Não comprova disponibilidade atual. Workflow não alterado.
-- Próxima ação funcional: verificar produção e cache, confirmar ?/modais e artes do número, Onde estou? e Mímica; se divergência, investigar antes de modificar. Stop e Cinco segundos ainda não implementados.
-- Snapshot de 06/12 preservado abaixo; não tratar datas históricas como inspeção nova. Confirmar HEAD/versão/estado real antes de trabalhar.
+# Estado atual — checkpoint documental 21/12/2026
+Base funcional main verificada: a3e362bdcad4e7f81f560eb16c90ab4a0cf2fee6. Estrutura v2 autorizada por André para integração documental à main em 21/12/2026; código, testes, assets e workflow preservados.
+- Código: versão 1.1.5 observada no service worker; arquivos da home/ajuda e arte do número presentes. Confirmar HEAD e versão efetivamente servida antes de trabalho funcional.
+- Healthcheck agendado existente: run [50899651645](https://github.com/andlopper/playbox/actions/runs/50899651645), 21/12/2026, job e três requisições de leitura reportados como success pelo GitHub. Não representa nova inspeção independente do banco nem garantia de disponibilidade futura.
+- Pages: último deploy anterior à integração consultado, [49610169417](https://github.com/andlopper/playbox/actions/runs/49610169417), success no SHA funcional acima. A integração documental pode disparar deploy normal; sem alterar configuração ou versão/cache. Validar novo run quando existir; não confundir merge com deploy.
+- Próxima ação funcional, quando solicitada: conferir produção/cache, ?/modais e artes do número, Onde estou? e Mímica; se divergência, investigar antes de modificar. Stop e Cinco segundos ainda não implementados.
 
-## Tarefa em andamento / retomada
-- Tarefa documental: avaliação independente concluída em 20/12, aprovada com ressalvas. Correções documentais desta revisão; confirmar HEAD e condições de integração no PR antes de alterar a main. Não confundir aprovação documental com deploy.
-- Último passo confirmado: verificação dos originais, leitura por tema e testes locais simulados reportados pelo auditor independente no commit 75749f3f. Nenhuma verificação de produção, navegador ou saúde atual do Supabase foi executada nessa auditoria.
-- Próximo passo imediato: revisar as correções, confirmar impacto de Pages e orçamento para integração; nenhuma tarefa funcional deve ser inferida como iniciada. Retomar a checagem funcional acima quando solicitada.
-- Bloqueio: verificação de publicação/impacto e orçamento não confirmados. Sem alteração de infraestrutura.
-- Atualização futura: substituir este checkpoint com tarefa, responsável, referência de evidência, último passo confirmado, próximo passo e bloqueio; mover estado encerrado ao histórico quando relevante.
-
-
-## Referência histórica (06/12/2026)
-O snapshot integral anterior e a sequência de versões 1.1.1–1.1.5 estão no [original imutável, linhas 141–149](historico/2026-12-20/CONTEXTO-MESTRE-original.md#L141-L149). Não repetir esses registros como se fossem estado atual.
+## Retomada
+Auditoria independente Muse aprovada com ressalvas em 20/12, tratadas e reconferidas em 21/12; testes locais simulados reportados pelo auditor, não reexecutados nesta revisão. Integração documental autorizada, sem nova tarefa funcional. Evidências no [registro histórico de validação](historico/2026-12-20/VALIDACAO_CONTEXTO.md); confirmar estado real do PR #9/main e eventual deploy antes de declarar integração/publicação concluída.
+Não há novo orçamento individual aprovado; preservar GH-CUSTOS-V1, não iniciar cargas novas. Sem alteração de infraestrutura.
+Atualize este checkpoint conforme progresso real, registrando tarefa, responsável, fonte, último passo confirmado, bloqueio e próximo passo; preserve histórico.
+## Referência histórica
+Snapshot de 06/12 e versões 1.1.1–1.1.5: [original imutável, linhas 141–149](historico/2026-12-20/CONTEXTO-MESTRE-original.md#L141-L149).
